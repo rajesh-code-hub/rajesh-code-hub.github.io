@@ -346,7 +346,7 @@ export const slides = [
   ['fitplan-ai', 'fit-session', 'Plans workouts with the AI built into the iPhone, then runs a hands-free timer.'],
   ['idoor', 'id3', 'Turns the phone into a door key. I built the Bluetooth link to the lock.'],
   ['klikster', 'kl1', 'Private photo albums for weddings, parties and other events, with live video and chat.'],
-  ['zenz', 'zen1', 'Send, request and receive money with just a mobile number, and keep track of your budget.'],
+  ['navi-mig', 'nm3', 'Shows service providers on a map, in several languages. Works on iPhone and iPad.'],
   ['personalised-librarian', 'pl-player', 'Scan a book and listen to it. The voice runs on the iPhone.']
 ];
 

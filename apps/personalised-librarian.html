@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalised Librarian, by Rajesh Gondaliya</title>
+<meta name="description" content="Photograph a printed book or import a PDF, then read it or listen to it with a voice that runs on the phone.">
+<meta name="theme-color" content="#111113">
+<link rel="canonical" href="https://rajesh-code-hub.github.io/apps/personalised-librarian.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personalised Librarian, by Rajesh Gondaliya">
+<meta property="og:description" content="Photograph a printed book or import a PDF, then read it or listen to it with a voice that runs on the phone.">
+<meta property="og:url" content="https://rajesh-code-hub.github.io/apps/personalised-librarian.html">
+<meta property="og:image" content="https://rajesh-code-hub.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+
+<div class="hero sub">
+<header class="wrap top"><a class="name" href="../index.html">Rajesh Gondaliya</a><nav aria-label="Main"><a class="back" href="../index.html#apps"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All apps</a></nav></header>
+<div class="wrap app-hero">
+<div class="app-text">
+<img class="app-icon" src="../assets/icons/PersonalizedLibrarian.png" alt="" width="76" height="76">
+<h1>Personalised Librarian</h1>
+<p class="lead">Photograph a printed book or import a PDF, then read it or listen to it with a voice that runs on the phone.</p>
+<dl><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Platform</dt><dd>iOS</dd></div><div><dt>Voices</dt><dd>53, on the device</dd></div><div><dt>Languages</dt><dd>Read in 8</dd></div></dl>
+<div class="btns"><a class="btn tan" href="https://github.com/rajesh-code-hub/personalised-librarian">See the code</a></div>
+</div>
+<div class="trio"><svg aria-hidden="true" viewBox="0 0 560 580" preserveAspectRatio="xMidYMax slice"><circle cx="280" cy="420" r="270" fill="#2a2a2d"/></svg><img src="../assets/shots/pl-library.webp" width="540" height="1174" alt="" class="l" data-phone><img src="../assets/shots/pl-book.webp" width="540" height="1174" alt="" class="r" data-phone><img src="../assets/shots/pl-player.webp" width="540" height="1174" alt="Personalised Librarian screen" class="m main-shot"></div>
+</div>
+</div>
+<main>
+<section class="wrap block">
+<h2 class="h2">Challenges and how I solved them</h2>
+<article class="row" data-rise><div><h3>A whole page of speech is slow to make</h3><p>Waiting for the full page means pressing play and hearing nothing.</p></div><div class="did"><strong>What I did</strong><p>I split the text into short pieces and queue each one as it is ready, so playback starts early. If it catches up, it waits and then carries on by itself.</p></div></article>
+<article class="row" data-rise><div><h3>Cloud voices cost money</h3><p>They also stop working without a connection.</p></div><div class="did"><strong>What I did</strong><p>The Kokoro voice model runs on the iPhone through sherpa-onnx, so listening is free and works offline.</p></div></article>
+<article class="row" data-rise><div><h3>The same page was generated twice</h3><p>Making the audio again wastes time and battery.</p></div><div class="did"><strong>What I did</strong><p>Finished audio is saved on disk. The key includes the voice, speed and text, so only an edited page is made again.</p></div></article>
+<article class="row" data-rise><div><h3>Photos of pages are not all clear</h3><p>Dim pages and Hindi text are hard to read from a photo.</p></div><div class="did"><strong>What I did</strong><p>A page with little text is tried again with an enhanced image. Hindi falls back to a second text reader, Tesseract.</p></div></article>
+</section>
+
+<section class="wrap shots" tabindex="0" aria-label="More screens"><img src="../assets/shots/pl-books.webp" width="540" height="1174" alt="Personalised Librarian screen" loading="lazy" data-rise><img src="../assets/shots/pl-add-book.webp" width="540" height="1174" alt="Personalised Librarian screen" loading="lazy" data-rise></section>
+<section class="wrap block end">
+<div><h2 class="h3">Built with</h2><p class="tags"><span>SwiftUI</span><span>SwiftData</span><span>Vision</span><span>PDFKit</span><span>AVFoundation</span><span>sherpa-onnx</span><span>Translation</span><span>Tesseract</span></p></div>
+<div><h2 class="h3">The result</h2><p class="result">Printed books become a personal library with reading progress, search and audio. Scanning, text reading and speech all run on the phone.</p></div>
+</section>
+</main>
+<footer class="foot small"><div class="wrap"><h2><a href="hand-mouse.html">Next: Hand Mouse</a></h2><div class="btns"><a class="btn ink" href="hand-mouse.html">Open it</a><a class="btn line" href="../index.html#apps">All apps</a></div></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

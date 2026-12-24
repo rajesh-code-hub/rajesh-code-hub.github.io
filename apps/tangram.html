@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangram, by Rajesh Gondaliya</title>
+<meta name="description" content="A landscape puzzle game for iPhone and iPad. Drag the seven classic pieces onto a silhouette and fill it completely.">
+<meta name="theme-color" content="#111113">
+<link rel="canonical" href="https://rajesh-code-hub.github.io/apps/tangram.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tangram, by Rajesh Gondaliya">
+<meta property="og:description" content="A landscape puzzle game for iPhone and iPad. Drag the seven classic pieces onto a silhouette and fill it completely.">
+<meta property="og:url" content="https://rajesh-code-hub.github.io/apps/tangram.html">
+<meta property="og:image" content="https://rajesh-code-hub.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+
+<div class="hero sub">
+<header class="wrap top"><a class="name" href="../index.html">Rajesh Gondaliya</a><nav aria-label="Main"><a class="back" href="../index.html#apps"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All apps</a></nav></header>
+<div class="wrap app-hero is-wide">
+<div class="app-text">
+<img class="app-icon" src="../assets/icons/tangram.png" alt="" width="76" height="76">
+<h1>Tangram</h1>
+<p class="lead">A landscape puzzle game for iPhone and iPad. Drag the seven classic pieces onto a silhouette and fill it completely.</p>
+<dl><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Platform</dt><dd>iPhone and iPad</dd></div><div><dt>Puzzles</dt><dd>132</dd></div><div><dt>Dependencies</dt><dd>None</dd></div></dl>
+<div class="btns"><a class="btn tan" href="https://github.com/rajesh-code-hub/tangram-swiftui">See the code</a></div>
+</div>
+<div class="wide-art"><img src="../assets/shots/tg-game.webp" width="1200" height="552" alt="Tangram screen" class="main-shot"></div>
+</div>
+</div>
+<main>
+<section class="wrap block">
+<h2 class="h2">Challenges and how I solved them</h2>
+<article class="row" data-rise><div><h3>Many puzzles have more than one answer</h3><p>Comparing with one stored answer would reject a player who solved it another way.</p></div><div class="did"><strong>What I did</strong><p>The game checks the rules instead. A piece must lie inside the shape and not overlap, and the seven pieces have the shape's exact area. Once all seven fit, it is solved.</p></div></article>
+<article class="row" data-rise><div><h3>Fingers are not precise</h3><p>A piece dropped almost in the right place should fit.</p></div><div class="did"><strong>What I did</strong><p>The game lines up the corners with nearby corners and tries the smallest move first. If nothing fits, the piece flies back to its box.</p></div></article>
+<article class="row" data-rise><div><h3>Hints could lead to a dead end</h3><p>A player may have started a different arrangement.</p></div><div class="did"><strong>What I did</strong><p>A hint places one piece of a known solution and returns any piece in the way, so seven hints always finish the puzzle.</p></div></article>
+<article class="row" data-rise><div><h3>132 puzzles are too many to check by hand</h3><p>One bad puzzle would leave a player stuck.</p></div><div class="did"><strong>What I did</strong><p>The rules have no UI code in them, so a test solves every puzzle in the game.</p></div></article>
+</section>
+
+<section class="wrap shots land" tabindex="0" aria-label="More screens"><img src="../assets/shots/tg-solved.webp" width="1200" height="552" alt="Tangram screen" loading="lazy" data-rise><img src="../assets/shots/tg-levels.webp" width="1200" height="552" alt="Tangram screen" loading="lazy" data-rise><img src="../assets/shots/tg-home.webp" width="1200" height="552" alt="Tangram screen" loading="lazy" data-rise></section>
+<section class="wrap block end">
+<div><h2 class="h3">Built with</h2><p class="tags"><span>SwiftUI</span><span>Observation</span><span>Gestures</span><span>Animation</span><span>Computational geometry</span><span>Unit and UI tests</span></p></div>
+<div><h2 class="h3">The result</h2><p class="result">New puzzles are only data. Adding one needs no new code, and the tests prove that it can be solved.</p></div>
+</section>
+</main>
+<footer class="foot small"><div class="wrap"><h2><a href="idoor.html">Next: iDoor</a></h2><div class="btns"><a class="btn ink" href="idoor.html">Open it</a><a class="btn line" href="../index.html#apps">All apps</a></div></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

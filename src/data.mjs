@@ -80,7 +80,6 @@ export const apps = [
     facts: [['Type', P], ['Platform', 'macOS'], ['Tracking', '21 hand joints'], ['Pointer', '120 updates a second']],
     links: gh('hand-mouse-macos'),
     shots: [], video: 'hand-mouse',
-    extra: 'filter',
     rows: [
       ['The pointer shook', 'A hand is never still, and the camera adds its own noise.', 'A median of three frames drops bad readings. A One Euro filter then smooths slow movement a lot and fast movement a little.'],
       ['Movement looked like steps', 'The camera sends 30 to 60 frames a second, and the eye notices the gaps.', 'A 120 Hz timer glides the pointer between camera frames.'],

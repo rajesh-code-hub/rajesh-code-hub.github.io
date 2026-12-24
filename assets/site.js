@@ -53,65 +53,6 @@
     if (shot) { shot.style.viewTransitionName = 'shot'; shot.classList.add('flying'); }
   });
 
-  // ---------- One Euro filter demo (Hand Mouse page) ----------
-  const canvas = $('.filter');
-  if (canvas) filterDemo(canvas);
-
-  function oneEuro(minCutoff, beta) {
-    let x, dx = 0;
-    const alpha = (cutoff, dt) => { const r = 2 * Math.PI * cutoff * dt; return r / (r + 1); };
-    return (v, dt) => {
-      if (x === undefined) return (x = v);
-      dx += alpha(1, dt) * ((v - x) / dt - dx);
-      return (x += alpha(minCutoff + beta * Math.abs(dx), dt) * (v - x));
-    };
-  }
-
-  function filterDemo(cv) {
-    const g = cv.getContext('2d'), shake = $('#shake'), keep = 110;
-    let w, h, target = null, raw = [], smooth = [], fx = oneEuro(0.7, 0.0018), fy = oneEuro(0.7, 0.0018), last = 0, on = false, t = 0;
-    const size = () => {
-      const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1;
-      w = r.width; h = r.height; cv.width = w * k; cv.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
-      if (still.matches) picture();
-    };
-    const line = (pts, color, width) => {
-      g.strokeStyle = color; g.lineWidth = width; g.lineJoin = g.lineCap = 'round';
-      g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
-    };
-    const add = (dt) => {
-      t += dt;
-      // Until someone moves, a figure of eight shows what happens.
-      const p = target || [w / 2 + Math.sin(t * 0.9) * w * 0.34, h / 2 + Math.sin(t * 1.8) * h * 0.27];
-      const n = () => (Math.random() + Math.random() - 1) * shake.value * 1.2;
-      const r = [p[0] + n(), p[1] + n()];
-      raw.push(r); smooth.push([fx(r[0], dt), fy(r[1], dt)]);
-      if (raw.length > keep) { raw.shift(); smooth.shift(); }
-    };
-    const draw = () => {
-      g.clearRect(0, 0, w, h);
-      line(raw, '#8d8b87', 1.5); line(smooth, '#cfc2ae', 5);
-      const e = smooth.at(-1);
-      if (e) { g.fillStyle = '#fff'; g.beginPath(); g.arc(e[0], e[1], 9, 0, 7); g.fill(); }
-    };
-    const picture = () => { raw = []; smooth = []; for (let i = 0; i < keep; i++) add(1 / 60); draw(); };
-    const frame = (now) => {
-      if (!on) return;
-      const dt = (now - last) / 1000;
-      if (dt > 1 / 75) { add(Math.min(dt, 0.05)); draw(); last = now; }
-      requestAnimationFrame(frame);
-    };
-    cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); target = [e.clientX - r.left, e.clientY - r.top]; });
-    cv.addEventListener('pointerleave', () => { target = null; });
-    new ResizeObserver(size).observe(cv);
-    size();
-    if (still.matches) return shake.addEventListener('input', picture);
-    new IntersectionObserver(([e]) => {
-      const was = on; on = e.isIntersecting; last = performance.now();
-      if (on && !was) requestAnimationFrame(frame);
-    }).observe(cv);
-  }
-
   // Everything below belongs to the home page.
   const source = $('#data');
   if (!source) return;

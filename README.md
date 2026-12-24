@@ -20,7 +20,7 @@ To add an image, save it as WebP in `assets/shots/` and add its width and height
 src/data.mjs      All the content
 src/build.mjs     Page templates
 assets/site.css   Design
-assets/site.js    Animations, showcase, filter demo and the "Ask about my work" box
+assets/site.js    Animations, showcase and the "Ask about my work" box
 ```
 
 The typeface is [Geologica](https://github.com/googlefonts/geologica) (SIL Open Font License 1.1).

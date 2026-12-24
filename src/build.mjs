@@ -196,13 +196,6 @@ const brands = `<section class="grey"><div class="wrap block">
 <div class="c3" data-rise><h3>Live on the App Store</h3><p class="tags dark"><a href="https://apps.apple.com/us/app/id6743494651">Bagel Market</a><a href="https://apps.apple.com/us/app/id6753014926">Eaton's Fresh Pizza</a><a href="https://apps.apple.com/us/app/id6751954902">Myrtle Ave Bagels</a><span>Salty Tomato</span><span>Gyro Jimmy</span></p></div>
 </div></div></section>`;
 
-const filter = `<section class="grey"><div class="wrap block">
-<h2 class="h2">Try the filter</h2>
-<p class="body">Move your pointer or finger across the box. The grey line is a shaky hand, as the camera sees it. The light line is the same movement after the One Euro filter.</p>
-<canvas class="filter" role="img" aria-label="A shaky grey line and the smooth line that the filter makes from it"></canvas>
-<label class="slide-row">Shake <input type="range" min="0" max="40" value="16" id="shake"></label>
-</div></section>`;
-
 function heroArt(a) {
   const r = '../';
   if (a.video) return `<div class="wide-art"><video src="${r}assets/video/${a.video}.mp4" poster="${r}assets/video/${a.video}.webp" width="720" height="468" controls muted loop playsinline preload="metadata" data-play aria-label="${esc(a.name)} demo"></video></div>`;
@@ -242,7 +235,7 @@ ${each(a.rows, ([t, p, f]) => `<article class="row" data-rise><div><h3>${esc(t)}
     : (a.does ? `${list(a.does, 'What the app does')}\n</section>\n<section class="wrap block also">` : '') + list(a.built, 'What I built')}
 </section>
 ${a.rows && a.built ? `<section class="wrap block also">${list(a.built, 'Also in the app')}</section>` : ''}
-${a.extra === 'brands' ? brands : a.extra === 'filter' ? filter : ''}
+${a.extra === 'brands' ? brands : ''}
 ${more.length > 1 ? `<section class="wrap shots${a.wide ? ' land' : ''}" tabindex="0" aria-label="More screens">${more.map((s) => img('../', s, a.name + ' screen', 'loading="lazy" data-rise')).join('')}</section>` : ''}
 <section class="wrap block end${a.result ? '' : ' one'}">
 <div><h2 class="h3">Built with</h2><p class="tags">${a.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</p></div>

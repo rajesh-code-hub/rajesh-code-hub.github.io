@@ -32,7 +32,7 @@ export const apps = [
     result: 'Five brands are live and three more are set up. A new restaurant is ready in minutes, with no separate project to maintain, and one release covers them all.'
   },
   {
-    id: 'fitplan-ai', name: 'FitPlan AI', by: P, icon: 'fitplan.svg',
+    id: 'fitplan-ai', name: 'FitPlan AI', by: P, icon: 'fitplan.png',
     short: 'Workout plans from the AI on the iPhone',
     lead: 'Describe the workout you want and the AI built into the iPhone writes the plan. Then tap once and the timer runs every set and rest.',
     facts: [['Type', P], ['Platform', 'iOS'], ['AI', 'Runs on the device'], ['Dependencies', 'None']],
@@ -64,7 +64,7 @@ export const apps = [
     result: 'Printed books become a personal library with reading progress, search and audio. Scanning, text reading and speech all run on the phone.'
   },
   {
-    id: 'hand-mouse', name: 'Hand Mouse', by: P, icon: 'handmouse.svg',
+    id: 'hand-mouse', name: 'Hand Mouse', by: P, icon: 'handmouse.png',
     short: 'Control a Mac with your hand',
     lead: 'The webcam becomes a mouse. Point with your index finger to move, and touch your thumb to click or drag.',
     facts: [['Type', P], ['Platform', 'macOS'], ['Tracking', '21 hand joints'], ['Pointer', '120 updates a second']],

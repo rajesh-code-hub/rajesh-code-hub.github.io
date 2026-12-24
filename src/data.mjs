@@ -138,7 +138,7 @@ export const apps = [
   {
     id: 'priority1-pos-report', name: "Priority1 POS Report", by: Z, icon: 'Priority_Report.png',
     short: "Sales and staff reports for restaurants",
-    lead: "Gives restaurants real-time insights. Owners open sales, customer, inventory and employee reports on their smartphone, anytime and anywhere.",
+    lead: "The report app for Priority1 POS, a partner of our product Vouch POS. Restaurants check sales, customer, inventory and employee reports on their phone.",
     platform: 'iOS', shots: ['pr2', 'pr3', 'pr4'],
     built: [
       ["Real-time data", "Sales and inventory numbers stay in sync, using SwiftUI and async/await."],
@@ -219,17 +219,24 @@ export const apps = [
   },
   {
     id: 'zenz', name: 'Zenz', by: U, icon: 'zen.png',
-    short: "Manage your money in one place",
-    lead: "Take control of your finances in one place. Opening an account is free, takes minutes, and needs only a mobile phone number.",
-    platform: 'iOS', shots: ['zen1', 'zen3', 'zen5', 'zen4', 'zen6', 'zen7'],
-    built: [
-      ["Crypto wallet", "A non-custodial wallet for digital assets, built on TrustWalletCore."],
-      ["Trends and balances", "Interactive charts track financial trends and account balances."],
-      ["PDF receipts", "A receipt is generated automatically for every money transfer."],
-      ["Precise transactions", "JSONRPCKit and BigInt handle blockchain communication and exact amounts."],
-      ["Payment requests", "Firebase Dynamic Links carry payment requests between people and track referrals."]
+    short: 'Send, request and receive money',
+    lead: 'A money transfer app. Send, request and receive money from friends and family, with a free account that needs only a mobile number.',
+    platform: 'iOS', links: [['View on the App Store', 'https://apps.apple.com/us/app/zenz-money-transfer-app/id1663424084']],
+    shots: ['zen1', 'zen3', 'zen5', 'zen4', 'zen6', 'zen7'],
+    does: [
+      ['Money transfers', 'Send to any mobile number. Transfers between Zenz accounts are free, and money can go to more than 20 countries in Asia and Africa.'],
+      ['QR codes', 'Request money with a personal QR code, or scan one to pay a business.'],
+      ['Split payments', 'Share a bill with friends and family.'],
+      ['Budgets', 'See income and spending by category, with an alert for each transaction.'],
+      ['Business accounts', 'Merchants can accept payments and receive transfers.'],
+      ['Security', 'Encryption and biometric login protect the account.']
     ],
-    tech: ["UIKit", "TrustWalletCore", "Charts", "JSONRPCKit", "BigInt", "SimplePDFBuilder", "Firebase"]
+    built: [
+      ['Charts', 'Interactive charts show financial trends and account balances.'],
+      ['PDF receipts', 'A receipt is generated automatically for every money transfer.'],
+      ['Payment request links', 'Firebase Dynamic Links carry payment requests between people and track referrals.']
+    ],
+    tech: ['UIKit', 'Charts', 'SimplePDFBuilder', 'Firebase', 'Firebase Dynamic Links']
   },
   {
     id: 'beast-speaks', name: 'Beast Speaks', by: U, icon: 'bs.png',
@@ -339,7 +346,7 @@ export const slides = [
   ['fitplan-ai', 'fit-session', 'Plans workouts with the AI built into the iPhone, then runs a hands-free timer.'],
   ['idoor', 'id3', 'Turns the phone into a door key. I built the Bluetooth link to the lock.'],
   ['klikster', 'kl1', 'Private photo albums for weddings, parties and other events, with live video and chat.'],
-  ['zenz', 'zen1', 'Manage your finances in one place. All you need to open an account is a phone number.'],
+  ['zenz', 'zen1', 'Send, request and receive money with just a mobile number, and keep track of your budget.'],
   ['personalised-librarian', 'pl-player', 'Scan a book and listen to it. The voice runs on the iPhone.']
 ];
 
@@ -370,7 +377,8 @@ export const certs = [
 // the question wins, so keep narrow topics above broad ones. "app" adds a link.
 export const answers = [
   { w: ['hardest', 'difficult', 'challenge', 'proud', 'toughest'], a: 'Hand Mouse. Detecting a hand was easy, but making the pointer feel steady took most of the work. It has two filters, a 120 Hz glide and a lock that holds the pointer still during a click.', app: 'hand-mouse' },
-  { w: ['pay', 'payment', 'card', 'stripe', 'razorpay', 'payroc', 'checkout', 'fintech'], a: 'Yes. I added Payroc card payments to the Vouch POS ordering app and Razorpay to a freight app, and built the crypto wallet in Zenz.', app: 'bagel-market' },
+  { w: ['pay', 'payment', 'card', 'stripe', 'razorpay', 'payroc', 'checkout', 'fintech'], a: 'Yes. I added Payroc card payments to the Vouch POS ordering app and Razorpay to a freight app. I also worked on Zenz, a money transfer app.', app: 'bagel-market' },
+  { w: ['crypto', 'blockchain', 'wallet', 'web3', 'token'], a: 'Yes. In NWO State App I built the wallet that holds the tokens people earn.', app: 'nwo-state' },
   { w: ['offline', 'internet', 'sync'], a: 'Yes. The ordering app keeps menus and carts in SQLite, DotSignage plays without a connection, and Beast Speaks sends messages between phones with no internet.', app: 'beast-speaks' },
   { w: ['bluetooth', 'ble', 'hardware', 'iot', 'lock'], a: 'Yes. In iDoor I built the CoreBluetooth layer that opens a smart lock, reads its battery and enrolls fingerprints.', app: 'idoor' },
   { w: ['machine learning', 'ml', 'ai', 'llm', 'on-device', 'foundation', 'model'], a: 'Yes, on the device. FitPlan AI plans workouts with Apple Foundation Models and tool calling. Personalised Librarian reads scanned books aloud with a voice model on the iPhone.', app: 'fitplan-ai' },

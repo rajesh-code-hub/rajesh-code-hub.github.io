@@ -1,5 +1,6 @@
 // Writes index.html, 404.html, sitemap.xml and one page per app from data.mjs. No dependencies.
 // Usage: node src/build.mjs
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,9 @@ import * as d from './data.mjs';
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sizes = JSON.parse(readFileSync(join(out, 'assets/shots/sizes.json'), 'utf8'));
+// Browsers cache these files, so the address changes whenever the content does.
+const fresh = (f) => `assets/${f}?v=${createHash('sha1').update(readFileSync(join(out, 'assets', f))).digest('hex').slice(0, 8)}`;
+const CSS = fresh('site.css'), JS = fresh('site.js');
 const byId = Object.fromEntries(d.apps.map((a) => [a.id, a]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const each = (list, f) => list.map(f).join('\n');
@@ -37,11 +41,11 @@ function page({ root, path, title, description, body, script = '', bodyClass = '
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}assets/site.css">
+<link rel="stylesheet" href="${root}${CSS}">
 </head>
 <body class="${bodyClass}">
 ${body}
-${script}<script src="${root}assets/site.js" defer></script>
+${script}<script src="${root}${JS}" defer></script>
 </body>
 </html>
 `;

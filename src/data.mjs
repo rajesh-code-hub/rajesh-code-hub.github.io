@@ -16,8 +16,8 @@ export const apps = [
   {
     id: 'bagel-market', name: 'Bagel Market', by: Z, icon: 'Bagel_Market.png',
     short: 'Restaurant ordering, five live brands',
-    lead: 'A restaurant ordering app that grew into five. One codebase now runs every brand on Vouch POS.',
-    facts: [['My role', 'Owner, architecture to release'], ['Company', Z], ['Users', '1,000+ active'], ['Orders', '500+ a day']],
+    lead: 'Customers browse the menu, place orders and pay in the app. It grew from one restaurant into five live brands, all from one codebase.',
+    facts: [['My role', 'Owner, architecture to release'], ['Company', Z], ['Orders', '500+ a day'], ['Users', '1,000+ active'], ['Live brands', '5, from one codebase'], ['Brands set up', '8']],
     links: [['View on the App Store', 'https://apps.apple.com/us/app/id6743494651']],
     shots: ['bm1', 'bm2', 'bm3'],
     rows: [
@@ -27,8 +27,13 @@ export const apps = [
       ['Card payments had to be secure', 'Restaurants needed in-app checkout that meets card industry rules.', 'I added PCI-compliant card payments with Payroc, and delivery through DoorDash.'],
       ['Memory kept growing', 'Leaks in a busy app end in slowdowns and crashes.', 'I tracked the leaks down with Instruments and fixed them in both the iOS and the Flutter app.']
     ],
+    built: [
+      ['Theme engine', 'Colors, branding and features are switched by configuration, which makes rebranding fast.'],
+      ['Maps', 'With MapLibre, customers save delivery addresses and see restaurant branches on an interactive map.'],
+      ['Offers', 'Push notifications tell customers about new offers in real time.']
+    ],
     extra: 'brands',
-    tech: ['SwiftUI', 'Flutter', 'MVVM', 'FMDB (SQLite)', 'Payroc', 'DoorDash', 'Firebase', 'MapLibre', 'XCTest', 'Instruments', 'TestFlight'],
+    tech: ['SwiftUI', 'Flutter', 'MVVM', 'Async/await', 'Alamofire', 'FMDB (SQLite)', 'Payroc', 'Stripe', 'DoorDash', 'Firebase', 'MapLibre', 'Kingfisher', 'XCTest', 'Instruments', 'TestFlight'],
     result: 'Five brands are live and three more are set up. A new restaurant is ready in minutes, with no separate project to maintain, and one release covers them all.'
   },
   {
@@ -50,7 +55,7 @@ export const apps = [
   {
     id: 'personalised-librarian', name: 'Personalised Librarian', by: P, icon: 'PersonalizedLibrarian.png',
     short: 'Scan a book and listen to it',
-    lead: 'Photograph a printed book or import a PDF, then read it or listen to it with a voice that runs on the phone.',
+    lead: 'Scan physical books or import PDFs, turn the pages into text, and listen to them with a voice that runs on the phone.',
     facts: [['Type', P], ['Platform', 'iOS'], ['Voices', '53, on the device'], ['Languages', 'Read in 8']],
     links: gh('personalised-librarian'),
     shots: ['pl-player', 'pl-library', 'pl-book', 'pl-books', 'pl-add-book'],
@@ -59,6 +64,11 @@ export const apps = [
       ['Cloud voices cost money', 'They also stop working without a connection.', 'The Kokoro voice model runs on the iPhone through sherpa-onnx, so listening is free and works offline.'],
       ['The same page was generated twice', 'Making the audio again wastes time and battery.', 'Finished audio is saved on disk. The key includes the voice, speed and text, so only an edited page is made again.'],
       ['Photos of pages are not all clear', 'Dim pages and Hindi text are hard to read from a photo.', 'A page with little text is tried again with an enhanced image. Hindi falls back to a second text reader, Tesseract.']
+    ],
+    built: [
+      ['Scanning and import', 'Photograph pages one by one or many at once, or import a PDF from Files or a web address.'],
+      ['Text from pages', 'Vision reads the text on scanned pages, with Tesseract as the fallback for Hindi.'],
+      ['Reading progress', 'The library remembers where you stopped in each book, and works offline.']
     ],
     tech: ['SwiftUI', 'SwiftData', 'Vision', 'PDFKit', 'AVFoundation', 'sherpa-onnx', 'Translation', 'Tesseract'],
     result: 'Printed books become a personal library with reading progress, search and audio. Scanning, text reading and speech all run on the phone.'
@@ -99,203 +109,227 @@ export const apps = [
   {
     id: 'idoor', name: 'iDoor', by: Z, icon: 'iDoor.png', shotName: 'Lock controls',
     short: 'A smart lock opened from the phone',
-    lead: 'Turns a phone into the key to a smart door lock. Owners share access with family and enroll fingerprints from the app.',
+    lead: "A smart access system that makes your phone the key to your front door. Share the lock with family members and set up fingerprints on it from the app.",
     platform: 'iOS', shots: ['id3', 'id2', 'id1'],
     built: [
-      ['Lock control over Bluetooth', 'I built the CoreBluetooth layer that talks to the lock directly, to open it, close it and read its state.'],
-      ['Live lock status', 'The app shows the battery level and whether the door is locked.'],
-      ['Fingerprint enrollment', 'Owners add fingerprints from the phone, and the app sends them to the lock over Bluetooth.'],
-      ['History that works offline', 'Lock events are saved on the phone first and synced to the server later.']
+      ["Lock control over Bluetooth", "A secure CoreBluetooth layer talks to the hardware directly and controls the lock."],
+      ["Live lock status", "A custom protocol reads the state of the hardware in real time, including battery level and lock status."],
+      ["Fingerprint setup", "Fingerprints are configured in the app and synced to the lock over Bluetooth."],
+      ["Real-time communication", "QuickBlox adds live communication to the smart access system."],
+      ["Offline-first history", "Lock operations are logged on the phone and synced with the server."]
     ],
-    tech: ['UIKit', 'CoreBluetooth', 'QuickBlox', 'Alamofire']
+    tech: ["UIKit", "CoreBluetooth (BLE)", "IoT", "QuickBlox", "Alamofire"]
   },
   {
     id: 'dotsignage', name: 'DotSignage', by: Z, icon: 'dotsignage.png',
     short: 'Digital signs, from Raspberry Pi to iPhone',
-    lead: 'A player for digital signs. It downloads scheduled media and keeps playing it, with or without internet.',
-    platform: 'Raspberry Pi, desktop and mobile', shots: ['ds1', 'ds3', 'ds5'], wide: true,
+    lead: "A cloud-based digital signage platform to create, schedule and send media to screens on many kinds of hardware.",
+    platform: "Raspberry Pi, Windows, Mac, web, iOS and Android", shots: ['ds1', 'ds3', 'ds5'], wide: true,
     built: [
-      ['A custom Raspberry Pi system', 'I made an OS image with pi-gen, so a device is dedicated to playing signs.'],
-      ['Offline playback', 'Media and schedules are stored on the device, so a lost connection never leaves a blank screen.'],
-      ['Schedules by day and hour', 'Each screen plays the right content at the right time.'],
-      ['Remote control', 'Running screens are watched and controlled live through Socket.IO.']
+      ["A custom Raspberry Pi OS", "Built with pi-gen, so a device is dedicated to signage and stays stable."],
+      ["Offline playback", "An offline-first system with Drift keeps content playing without internet."],
+      ["Schedules by day and hour", "A scheduling engine decides what plays on which day and at which hour."],
+      ["Smooth video", "Media Kit renders video with hardware acceleration on every desktop platform."],
+      ["Remote control", "Running displays are controlled and monitored in real time through Socket.IO."],
+      ["Media sync", "Large media files are synced and cached efficiently across platforms."]
     ],
-    tech: ['Flutter', 'Raspberry Pi', 'Drift (SQLite)', 'Media Kit', 'Socket.IO']
+    tech: ["Flutter", "Raspberry Pi", "Drift (SQLite)", "Media Kit", "Socket.IO", "GoRouter"]
   },
   {
-    id: 'vouch-report', name: 'Vouch Report', by: Z, icon: 'Priority_Report.png',
-    short: 'Restaurant reports for owners',
-    lead: 'Restaurant owners check their sales, inventory and staff reports on their phone.',
+    id: 'priority1-pos-report', name: "Priority1 POS Report", by: Z, icon: 'Priority_Report.png',
+    short: "Sales and staff reports for restaurants",
+    lead: "Gives restaurants real-time insights. Owners open sales, customer, inventory and employee reports on their smartphone, anytime and anywhere.",
     platform: 'iOS', shots: ['pr2', 'pr3', 'pr4'],
     built: [
-      ['One screen for the whole business', 'The dashboard brings orders, net sales and tickets together, with filters by date and location.'],
-      ['Detailed reports', 'Owners can open item, staff and customer reports from the same place.'],
-      ['Fast loading', 'Large reports load in the background with async/await, so scrolling stays smooth.']
+      ["Real-time data", "Sales and inventory numbers stay in sync, using SwiftUI and async/await."],
+      ["Fast reports", "The networking layer handles large, complex JSON reports with little delay."],
+      ["A dashboard for one hand", "Charts and filters are laid out so they are easy to use on a phone with one hand."]
     ],
-    tech: ['SwiftUI', 'Async/await', 'Alamofire', 'REST APIs', 'MVVM']
+    tech: ["SwiftUI", "Async/await", "Alamofire", "REST APIs", "MVVM"]
   },
   {
     id: 'uya-aviators', name: 'UYA Aviators', by: Z, icon: 'uya.png',
     short: 'Flight school schedules and logbooks',
-    lead: 'A flight school app. Admins plan the flying schedule, and students keep their flight logs in one place.',
+    lead: "An app for aviation students and their admins. Admins create and manage the flying schedule, and students keep their flying logs with the admins.",
     platform: 'iOS', shots: ['uya2', 'uya3', 'uya1', 'uya4', 'uya5'],
     built: [
-      ['Flight schedules', 'Admins create sessions and students see what is coming up and what is waiting for approval.'],
-      ['Digital logbook', 'Flight hours are logged, approved and added up in the app.'],
-      ['Airport search', 'Flying locations are picked with Google Places.'],
-      ['Notifications', 'Students hear about schedule changes and approvals right away.']
+      ["Data for students and admins", "An Alamofire networking layer keeps both sides in sync."],
+      ["Airport locations", "Google Places is used to choose and manage airport-based flying locations."],
+      ["Documents and logs", "Kingfisher caches images, so flight documents and logs open quickly."],
+      ["Notifications", "Firebase Messaging sends schedule changes and approvals in real time."]
     ],
-    tech: ['SwiftUI', 'MVVM', 'Alamofire', 'Google Places', 'Firebase Messaging', 'Kingfisher']
+    tech: ["SwiftUI", "MVVM", "Alamofire", "Google Places", "Firebase Messaging", "Kingfisher"]
   },
   {
     id: 'navi-mig', name: 'Navi-Mig', by: Z, icon: 'Navi_Mig.png',
-    short: 'Local services for migrants',
-    lead: 'Helps people who move to a new country find local services on a map, in their own language.',
+    short: "Service providers on a map",
+    lead: "A location information app that shows people particular service providers on a map, in their own language.",
     platform: 'iPhone and iPad', shots: ['nm3', 'nm1', 'nm2'],
     built: [
-      ['Several languages', 'The whole app can be switched to another language from inside.'],
-      ['Services on a map', 'People see where each service provider is and get directions.'],
-      ['iPhone and iPad', 'One layout adapts to both screen sizes.']
+      ["iPhone and iPad", "A universal app with adaptive layouts for both."],
+      ["Several languages", "Localize-Swift switches the language for users around the world."],
+      ["Service locations", "Maps show service providers and help people navigate to them."],
+      ["Data and images", "Alamofire and Kingfisher load API data and media efficiently."],
+      ["Clear feedback", "Loaf messages and IQKeyboardManager keep forms and alerts easy to use."]
     ],
-    tech: ['UIKit', 'MapKit', 'Localize-Swift', 'Alamofire', 'Kingfisher']
+    tech: ["UIKit", "MapKit", "Localize-Swift", "Alamofire", "Kingfisher", "Loaf"]
   },
   {
     id: 'myrai', name: 'Myr.ai', by: Z, icon: 'myrai.png',
-    short: 'Office bookings and service requests',
-    lead: 'Facility management for offices. Bookings, schedules and service requests are in one place.',
+    short: "Workspace management made digital",
+    lead: "Digitizes workspace management and helps a workplace save energy. A simple plug-and-play app that automates facility management tasks.",
     platform: 'iOS', shots: ['myr3', 'myr1'],
     built: [
-      ['Live updates', 'Tasks and requests change on every screen as soon as someone edits them, through Socket.IO.'],
-      ['Calendar bookings', 'Rooms and tasks are planned on day and month calendars.'],
-      ['Notifications', 'Staff are told when a task needs them.']
+      ["Live service management", "Workspace data is synced in real time through Socket.IO."],
+      ["Scheduling and bookings", "KVKCalendar and FSCalendar handle complex facility schedules and bookings."],
+      ["Adaptive layouts", "Screens are built in code with Cartography."],
+      ["Forms with a lot of data", "Material Design text controls keep long forms clear."],
+      ["Alerts", "OneSignal sends notifications for automated tasks and energy saving."]
     ],
-    tech: ['UIKit', 'Socket.IO', 'KVKCalendar', 'FSCalendar', 'Cartography', 'OneSignal']
+    tech: ["UIKit", "Socket.IO", "KVKCalendar", "FSCalendar", "Cartography", "Material Design", "OneSignal"]
   },
   {
     id: 'mycookbook', name: 'MyCookBook', by: Z, icon: 'mycb.png',
     short: 'Recipes to keep and share',
-    lead: 'A recipe manager for adding, organizing and sharing recipes, with ratings and video tutorials.',
+    lead: "An easy recipe book. Add any type of recipe, organize your favorites exactly the way you want, and share them with others.",
     platform: 'iOS', shots: ['mycb4', 'mycb3', 'mycb7', 'mycb5', 'mycb6'],
     built: [
-      ['A recipe library', 'People save recipes with photos, notes and ratings.'],
-      ['Search', 'Recipes can be found by ingredient, step or rating.'],
-      ['Video tutorials', 'YouTube videos play inside the recipe.']
+      ["Recipe management", "Recipes from different sources are kept together, with custom notes and ratings."],
+      ["Video tutorials", "YouTube videos play inside the app for step-by-step instructions."],
+      ["Recipe photos", "Kingfisher loads images quickly while people browse."],
+      ["Search", "Recipes can be filtered by ingredients, directions and ratings."],
+      ["Easy steps", "A segmented control switches between ingredients and cooking steps."]
     ],
-    tech: ['UIKit', 'Core Data', 'YouTube Player', 'Alamofire', 'Kingfisher']
+    tech: ["UIKit", "Core Data", "YouTube SDK", "Alamofire", "Kingfisher", "Social sharing"]
   },
   {
     id: 'klikster', name: 'Klikster', by: U, icon: 'klikster.png',
-    short: 'Private event albums with live video',
-    lead: 'Private photo albums for weddings, parties and other events, with live video and chat for guests.',
+    short: "Private photo albums for events",
+    lead: "Capture and share memories from your events. Create private photo albums for weddings, parties and more, and share them securely with friends and family.",
     platform: 'iOS', links: [['View on the App Store', 'https://apps.apple.com/in/app/id1494077477']],
     shots: ['kl1', 'kl4', 'kl2', 'kl5', 'kl7', 'kl8'],
     built: [
-      ['Live video and chat', 'I added both with Agora, so guests who are far away can still take part.'],
-      ['Video processing', 'Videos are processed on the phone with FFmpeg.'],
-      ['Album invites', 'A Branch link opens the right album, even when the guest has to install the app first.'],
-      ['Shared updates', 'New photos appear for every guest through Firebase.']
+      ["Live video and chat", "Agora RTC and RTM add real-time video and instant messages for event guests."],
+      ["Video processing", "FFmpeg processes videos and media inside private event albums."],
+      ["Instant updates", "Firebase keeps content in sync across everyone's devices."],
+      ["Album invites", "Branch deep links bring invited guests to the album and help them get started."],
+      ["Animations", "Lottie animations and sound waves make sharing media more fun."]
     ],
-    tech: ['UIKit', 'Agora', 'FFmpeg', 'Firebase', 'Branch', 'Lottie']
+    tech: ["UIKit", "Agora RTC", "FFmpeg", "Firebase", "Branch SDK", "Lottie"]
   },
   {
     id: 'zenz', name: 'Zenz', by: U, icon: 'zen.png',
-    short: 'Money transfers and a crypto wallet',
-    lead: 'A money transfer app with a built-in crypto wallet. All it needs to open an account is a phone number.',
+    short: "Manage your money in one place",
+    lead: "Take control of your finances in one place. Opening an account is free, takes minutes, and needs only a mobile phone number.",
     platform: 'iOS', shots: ['zen1', 'zen3', 'zen5', 'zen4', 'zen6', 'zen7'],
     built: [
-      ['A wallet that only the user controls', 'I built the crypto wallet on TrustWalletCore, so the keys belong to the user.'],
-      ['A receipt for every transfer', 'The app makes a PDF receipt each time money is sent.'],
-      ['Budgets and trends', 'Interactive charts show spending and balances.'],
-      ['Payment links', 'A link can ask a friend for money.']
+      ["Crypto wallet", "A non-custodial wallet for digital assets, built on TrustWalletCore."],
+      ["Trends and balances", "Interactive charts track financial trends and account balances."],
+      ["PDF receipts", "A receipt is generated automatically for every money transfer."],
+      ["Precise transactions", "JSONRPCKit and BigInt handle blockchain communication and exact amounts."],
+      ["Payment requests", "Firebase Dynamic Links carry payment requests between people and track referrals."]
     ],
-    tech: ['UIKit', 'TrustWalletCore', 'Charts', 'Firebase', 'BigInt']
+    tech: ["UIKit", "TrustWalletCore", "Charts", "JSONRPCKit", "BigInt", "SimplePDFBuilder", "Firebase"]
   },
   {
     id: 'beast-speaks', name: 'Beast Speaks', by: U, icon: 'bs.png',
     short: 'Messages with no internet',
-    lead: 'Messaging that works without internet. Text, voice and files go straight from phone to phone over Bluetooth and Wi-Fi.',
+    lead: "Stay connected when the network is down. A communication tool for crisis management, privacy and organized group activities.",
     platform: 'iOS', links: [['View on the App Store', 'https://apps.apple.com/us/app/id6503250249']],
     shots: ['bs2', 'bs1'],
     built: [
-      ['Phone to phone', 'Nearby phones find each other and connect with MultipeerConnectivity. No server sits in between.'],
-      ['More than text', 'People can stream live voice and send files over the same connection.'],
-      ['Saved on the device', 'Conversations are kept in Core Data, and shared files open in QuickLook.']
+      ["Works without internet", "Phones connect to each other over Bluetooth and Wi-Fi, so teams can talk during network failures, shutdowns and natural disasters."],
+      ["Private by design", "Messages go directly between devices with MultipeerConnectivity and never pass through the internet."],
+      ["Text, voice and files", "People discover nearby devices, then exchange messages, stream voice and transfer files."]
     ],
-    tech: ['UIKit', 'MultipeerConnectivity', 'Core Data', 'QuickLook']
+    tech: ["UIKit", "MultipeerConnectivity", "Peer-to-peer", "Core Data", "QuickLook"]
   },
   {
     id: 'desh-parivahan', name: 'Desh Parivahan', by: U, icon: 'dp.png',
-    short: 'A marketplace for freight',
-    lead: 'A freight marketplace that connects truck owners, transporters and businesses.',
+    short: "A marketplace for transport",
+    lead: "A transport and logistics marketplace that connects truck owners, transporters and businesses to book and manage freight.",
     platform: 'iOS', shots: ['dp1', 'dp4', 'dp2', 'dp3', 'dp5', 'dp6'],
     built: [
-      ['Payments', 'Freight bookings are paid with Razorpay.'],
-      ['Tracking on a map', 'Loads and trucks are found and followed with Google Maps.'],
-      ['Bid alerts', 'OneSignal notifications tell people about new bids and loads.'],
-      ['Languages', 'People switch between English, Hindi and Gujarati inside the app.']
+      ["Freight payments", "Razorpay handles booking payments between businesses and transporters."],
+      ["Tracking on a map", "Google Maps and Google Places power real-time tracking and location search."],
+      ["Several languages", "Localize-Swift serves users in different regions."],
+      ["Bid and freight alerts", "OneSignal sends updates on load bids and freight status."],
+      ["Images and animation", "Lottie adds animation, and Kingfisher and PINRemoteImage cache images."],
+      ["Social sign-in", "People can sign in with Facebook. Alamofire and SwiftyJSON handle the network calls."]
     ],
-    tech: ['UIKit', 'Razorpay', 'Google Maps', 'OneSignal', 'Localize-Swift', 'Alamofire']
+    tech: ["UIKit", "Razorpay", "Google Maps", "OneSignal", "Localize-Swift", "Lottie", "Alamofire"]
   },
   {
     id: 'nwo-state', name: 'NWO State App', by: U, icon: 'NWO.png',
-    short: 'A social app with AR and token rewards',
-    lead: 'A social app with chat, location-based augmented reality and token rewards for its members.',
+    short: "A social app that rewards attention",
+    lead: "A politically neutral social media platform for the NGO Publicae. Its ad technology rewards people for their attention with STATE tokens.",
     platform: 'iOS', shots: ['nw1', 'nw4', 'nw2'],
     built: [
-      ['Community chat', 'I added group and private chat with SendBird.'],
-      ['AR tied to places', 'Objects appear at real locations through the camera, with ARCL.'],
-      ['Reward wallet', 'Members earn tokens and keep them in a wallet inside the app.']
+      ["Token wallet", "A secure crypto wallet manages digital tokens and rewards users with them."],
+      ["Community chat", "SendBird provides real-time chat and social features."],
+      ["AR tied to places", "ARCL places augmented reality content at real locations."],
+      ["Reward ads", "A reward system built on the Google Mobile Ads SDK."],
+      ["Video and images", "JPVideoPlayer and Kingfisher keep browsing smooth."]
     ],
-    tech: ['UIKit', 'SendBird', 'ARCL', 'Google Mobile Ads', 'OneSignal']
+    tech: ["UIKit", "SendBird", "ARCL", "Google Mobile Ads", "OneSignal", "JPVideoPlayer"]
   },
   {
     id: 'taxfiller', name: 'TaxFiller', icon: 'TaxFilr.png',
-    short: 'Tax filing and calculators',
-    lead: 'Tax filing, TDS returns and tax planning, with calculators for quick estimates.',
+    short: "Tax filing and planning",
+    lead: "Tax filing, TDS returns, consultation and planning services in one secure app.",
     platform: 'iOS and Android', shots: ['tf3', 'tf5', 'tf6', 'tf4', 'tf1'],
     built: [
-      ['Document upload', 'People scan, crop and compress their tax documents in the app.'],
-      ['Payments', 'Filing and consultation fees are paid with Razorpay.'],
-      ['Clear status', 'Charts and live updates show where a return stands.']
+      ["One app for iOS and Android", "Built in Flutter, with Provider for state management."],
+      ["Payments", "Razorpay handles tax filing and consultation fees."],
+      ["Documents", "Tax files can be uploaded, cropped and compressed in the app."],
+      ["Tax data in charts", "fl_chart shows a user's tax data and the status of returns."],
+      ["Live updates and secure sign-in", "Firebase and Socket.IO provide real-time updates and multi-factor authentication."],
+      ["Tax records", "Records can be saved on the phone and exported as PDFs."]
     ],
-    tech: ['Flutter', 'Provider', 'Razorpay', 'Firebase', 'Socket.IO', 'fl_chart']
+    tech: ["Flutter", "Provider", "Dio", "Razorpay", "Firebase", "Socket.IO", "fl_chart"]
   },
   {
     id: 'cranebrainz', name: 'Cranebrainz', icon: 'Cranebrainz.png',
-    short: 'Field reports for crane engineers',
-    lead: 'Crane engineers write daily reports on site, and their office sees them right away.',
+    short: "Field reports for engineers",
+    lead: "A collaboration platform for engineers, with real-time updates through daily reports and GPS-verified field data.",
     platform: 'iOS and Android', shots: ['cb1', 'cb2', 'cb3'],
     built: [
-      ['Reports with a location', 'GPS confirms that a report was made on site.'],
-      ['Engineering math in the app', 'Calculations run on the phone with Scidart.'],
-      ['PDF reports', 'Technical reports can be downloaded, read and printed.']
+      ["One app for iOS and Android", "Built in Flutter, with GetX for state and navigation."],
+      ["GPS-verified reports", "The location confirms field reports across project sites."],
+      ["Engineering calculations", "Scidart runs scientific computations and engineering analysis in the app."],
+      ["PDF reports", "Technical reports can be downloaded, viewed and printed."],
+      ["Team notifications", "Real-time alerts keep distributed teams in step on daily tasks."],
+      ["Made for the field", "A responsive interface with the camera built in for site photos."]
     ],
-    tech: ['Flutter', 'GetX', 'Geolocator', 'Scidart', 'Firebase Messaging']
+    tech: ["Flutter", "GetX", "Dio", "Geolocator", "Scidart", "Firebase Messaging"]
   },
   {
     id: 'mangoleaf', name: 'MangoLeaf', icon: 'mgl.png',
     short: 'Food ordering for one restaurant',
-    lead: 'The ordering app for MangoLeaf restaurant, from the menu to home delivery.',
+    lead: "The food ordering app of MangoLeaf Restaurant. Customers browse a large menu of Indian, Chinese and Continental dishes and order to their door.",
     platform: 'iOS and Android', shots: ['mgl4', 'mgl5', 'mgl6'],
     built: [
-      ['Checkout', 'Orders are paid with Stripe.'],
-      ['Delivery address', 'Customers choose the exact spot on Google Maps.'],
-      ['Sign-in', 'People can sign in with Apple or Google.'],
-      ['Links to dishes', 'A link opens the right page of the menu.']
+      ["Checkout", "Stripe handles secure payments."],
+      ["Addresses and locations", "Google Maps is used to choose the exact delivery address and find the restaurant."],
+      ["Sign-in", "People sign in securely with Apple or Google."],
+      ["Links to the menu", "App Links open the right menu page directly."],
+      ["A polished look", "Shimmer loading effects and custom shapes give the app its style."]
     ],
-    tech: ['Flutter', 'Stripe', 'Google Maps', 'App Links', 'Secure storage']
+    tech: ["Flutter", "Stripe", "Google Maps", "App Links", "Apple and Google sign-in", "Secure storage"]
   },
   {
     id: 'fan-poll-world', name: 'Fan Poll World', icon: 'FanPoll.png',
     short: 'Polls with a social feed',
-    lead: 'A social app built around polls. People vote, follow each other and talk about the results.',
+    lead: "A social platform built around interactive polls. People share their opinions and take part in communities around the world.",
     platform: 'iOS and Android', shots: [],
     built: [
-      ['Live polls', 'Results update as people vote.'],
-      ['Sharing', 'A poll can be exported as a PDF or shared as an image.'],
-      ['Sign-in', 'People can sign in with Apple or Google, and the session is stored securely.']
+      ["Real-time polls", "Built with GetX, so the screens respond as polls change."],
+      ["Secure sign-in", "Apple and Google sign-in, with Firebase and secure local storage."],
+      ["Notifications", "Firebase Messaging brings people back to polls and conversations."],
+      ["Export and share", "Poll data can be saved as a PDF or shared as a screenshot."],
+      ["Navigation and media", "Curved navigation and an interactive media viewer."]
     ],
-    tech: ['Flutter', 'GetX', 'Firebase', 'Secure storage']
+    tech: ["Flutter", "GetX", "Firebase", "Apple and Google sign-in", "Secure storage", "Push notifications"]
   }
 ];
 
@@ -304,16 +338,16 @@ export const slides = [
   ['bagel-market', 'bm1', 'Restaurant ordering app. I own it from architecture to App Store release.'],
   ['fitplan-ai', 'fit-session', 'Plans workouts with the AI built into the iPhone, then runs a hands-free timer.'],
   ['idoor', 'id3', 'Turns the phone into a door key. I built the Bluetooth link to the lock.'],
-  ['klikster', 'kl1', 'Private event albums, with live video and chat for guests.'],
-  ['zenz', 'zen1', 'Money transfers, a crypto wallet and a PDF receipt for each transfer.'],
+  ['klikster', 'kl1', 'Private photo albums for weddings, parties and other events, with live video and chat.'],
+  ['zenz', 'zen1', 'Manage your finances in one place. All you need to open an account is a phone number.'],
   ['personalised-librarian', 'pl-player', 'Scan a book and listen to it. The voice runs on the iPhone.']
 ];
 
 export const words = ['take orders.', 'coach workouts.', 'unlock doors.', 'work offline.'];
-export const figures = [[6, '+', 'years of iOS'], [500, '+', 'orders a day in my app'], [5, '', 'live brands, one codebase'], [21, '', 'apps built']];
+export const figures = [[6, '+', 'years of iOS'], [21, '', 'apps built'], [4, '', 'projects with public code'], [3, '', 'certificates']];
 
 export const stories = [
-  ['bagel-market', 'Five restaurants, one codebase', "Every new restaurant wanted its own app. I wrote a script that generates each brand's build, theme and app identity, so a new one is ready in minutes.", 'bm1', 'bm2', 'dark'],
+  ['bagel-market', 'Five restaurants, one codebase', "Every new restaurant wanted its own app. I wrote a script that generates each brand's build, theme and app identity, so a new one is ready in minutes.", 'bm1', 'bm2', 'dark', [['500+', 'orders a day'], ['5', 'live brands'], ['1,000+', 'active users']]],
   ['fitplan-ai', 'A coach that remembers yesterday', 'An AI plan is no use if it trains sore muscles. I gave the on-device model a tool that looks up recent sessions before it writes the next workout.', 'fit-session', 'fit-dashboard', 'tan'],
   ['personalised-librarian', 'Books read aloud, with no server', 'Cloud voices cost money and need a connection. I run the voice model on the iPhone, so scanned books play offline for free.', 'pl-player', 'pl-library', 'light']
 ];
@@ -321,7 +355,7 @@ export const stories = [
 export const tools = ['Swift', 'SwiftUI', 'UIKit', 'Foundation Models', 'Vision', 'Core Data', 'SwiftData', 'CoreBluetooth', 'XCTest', 'Instruments', 'Payroc', 'Flutter'];
 
 export const jobs = [
-  ['Aug 2022 to present', 'Senior iOS Developer, Zorior Technologies', 'I own the Vouch POS ordering app, with builds, tests and releases for every brand. I also built DotSignage, Vouch Report, iDoor and client apps.'],
+  ['Aug 2022 to present', 'Senior iOS Developer, Zorior Technologies', 'I own the Vouch POS ordering app, with builds, tests and releases for every brand. I also built DotSignage, Priority1 POS Report, iDoor and client apps.'],
   ['Jun 2020 to Jul 2022', 'iOS Developer, Unusedbrain Studio', 'I built Klikster, Zenz, Beast Speaks, Desh Parivahan and NWO State App, and reviewed code for the iOS team.']
 ];
 export const education = 'Diploma in Computer Engineering, A.V. Parekh Technical Institute, Rajkot. 2020';

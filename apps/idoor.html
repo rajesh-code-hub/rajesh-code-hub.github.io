@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDoor, by Rajesh Gondaliya</title>
-<meta name="description" content="Turns a phone into the key to a smart door lock. Owners share access with family and enroll fingerprints from the app.">
+<meta name="description" content="A smart access system that makes your phone the key to your front door. Share the lock with family members and set up fingerprints on it from the app.">
 <meta name="theme-color" content="#111113">
 <link rel="canonical" href="https://rajesh-code-hub.github.io/apps/idoor.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="iDoor, by Rajesh Gondaliya">
-<meta property="og:description" content="Turns a phone into the key to a smart door lock. Owners share access with family and enroll fingerprints from the app.">
+<meta property="og:description" content="A smart access system that makes your phone the key to your front door. Share the lock with family members and set up fingerprints on it from the app.">
 <meta property="og:url" content="https://rajesh-code-hub.github.io/apps/idoor.html">
 <meta property="og:image" content="https://rajesh-code-hub.github.io/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=f43f27c8">
+<link rel="stylesheet" href="../assets/site.css?v=2f975cb4">
 </head>
 <body class="">
 
@@ -25,7 +25,7 @@
 <div class="app-text">
 <img class="app-icon" src="../assets/icons/iDoor.png" alt="" width="76" height="76">
 <h1>iDoor</h1>
-<p class="lead">Turns a phone into the key to a smart door lock. Owners share access with family and enroll fingerprints from the app.</p>
+<p class="lead">A smart access system that makes your phone the key to your front door. Share the lock with family members and set up fingerprints on it from the app.</p>
 <dl><div><dt>Company</dt><dd>Zorior Technologies</dd></div><div><dt>Platform</dt><dd>iOS</dd></div></dl>
 
 </div>
@@ -35,15 +35,17 @@
 <main>
 <section class="wrap block">
 <h2 class="h2">What I built</h2>
-<div class="built"><div data-rise><h3>Lock control over Bluetooth</h3><p>I built the CoreBluetooth layer that talks to the lock directly, to open it, close it and read its state.</p></div>
-<div data-rise><h3>Live lock status</h3><p>The app shows the battery level and whether the door is locked.</p></div>
-<div data-rise><h3>Fingerprint enrollment</h3><p>Owners add fingerprints from the phone, and the app sends them to the lock over Bluetooth.</p></div>
-<div data-rise><h3>History that works offline</h3><p>Lock events are saved on the phone first and synced to the server later.</p></div></div>
+<div class="built"><div data-rise><h3>Lock control over Bluetooth</h3><p>A secure CoreBluetooth layer talks to the hardware directly and controls the lock.</p></div>
+<div data-rise><h3>Live lock status</h3><p>A custom protocol reads the state of the hardware in real time, including battery level and lock status.</p></div>
+<div data-rise><h3>Fingerprint setup</h3><p>Fingerprints are configured in the app and synced to the lock over Bluetooth.</p></div>
+<div data-rise><h3>Real-time communication</h3><p>QuickBlox adds live communication to the smart access system.</p></div>
+<div data-rise><h3>Offline-first history</h3><p>Lock operations are logged on the phone and synced with the server.</p></div></div>
 </section>
 
 
+
 <section class="wrap block end one">
-<div><h2 class="h3">Built with</h2><p class="tags"><span>UIKit</span><span>CoreBluetooth</span><span>QuickBlox</span><span>Alamofire</span></p></div>
+<div><h2 class="h3">Built with</h2><p class="tags"><span>UIKit</span><span>CoreBluetooth (BLE)</span><span>IoT</span><span>QuickBlox</span><span>Alamofire</span></p></div>
 
 </section>
 </main>

@@ -1,7 +1,7 @@
 // Writes index.html, 404.html, sitemap.xml and one page per app from data.mjs. No dependencies.
 // Usage: node src/build.mjs
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as d from './data.mjs';
@@ -113,8 +113,8 @@ ${each(d.figures, ([n, s, t]) => `<div><strong data-count="${n}" data-suffix="${
 <section class="wrap block" id="work">
 <h2 class="h" data-rise>Problems I solved</h2>
 <div class="stack">
-${each(d.stories, ([id, title, text, a, b, tone], i) => `<article class="story ${tone}" style="--i:${i}">
-<div class="story-text"><p>${esc(byId[id].name)}</p><h3>${esc(title)}</h3><p class="body">${esc(text)}</p><a class="btn flip" href="apps/${id}.html">Read the full story</a></div>
+${each(d.stories, ([id, title, text, a, b, tone, stats], i) => `<article class="story ${tone}" style="--i:${i}">
+<div class="story-text"><p>${esc(byId[id].name)}</p><h3>${esc(title)}</h3><p class="body">${esc(text)}</p>${stats ? `<ul class="stats">${stats.map(([n, t]) => `<li><strong>${n}</strong> ${esc(t)}</li>`).join('')}</ul>` : ''}<a class="btn flip" href="apps/${id}.html">Read the full story</a></div>
 <div class="pair">${img('', b, '', 'data-phone loading="lazy"')}${img('', a, byId[id].name + ' screen', 'data-phone data-main loading="lazy"')}</div>
 </article>`)}
 </div>
@@ -212,6 +212,10 @@ function heroArt(a) {
   return `<div class="trio${x ? '' : ' two'}"><svg aria-hidden="true" viewBox="0 0 560 580" preserveAspectRatio="xMidYMax slice"><circle cx="280" cy="420" r="270" fill="#2a2a2d"/></svg>${l ? img(r, l, '', 'class="l" data-phone') : ''}${x ? img(r, x, '', 'class="r" data-phone') : ''}${img(r, m, a.name + ' screen', 'class="m main-shot"')}</div>`;
 }
 
+const built = (a, title) => `<h2 class="h2">${title}</h2>
+<div class="built">${each(a.built, ([t, p]) => `<div data-rise><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`)}</div>`;
+
+rmSync(join(out, 'apps'), { recursive: true, force: true });
 mkdirSync(join(out, 'apps'), { recursive: true });
 d.apps.forEach((a, i) => {
   const next = d.apps[(i + 1) % d.apps.length];
@@ -235,9 +239,9 @@ ${heroArt(a)}
 <section class="wrap block">
 ${a.rows ? `<h2 class="h2">Challenges and how I solved them</h2>
 ${each(a.rows, ([t, p, f]) => `<article class="row" data-rise><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div class="did"><strong>What I did</strong><p>${esc(f)}</p></div></article>`)}`
-    : `<h2 class="h2">What I built</h2>
-<div class="built">${each(a.built, ([t, p]) => `<div data-rise><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`)}</div>`}
+    : built(a, 'What I built')}
 </section>
+${a.rows && a.built ? `<section class="wrap block also">${built(a, 'Also in the app')}</section>` : ''}
 ${a.extra === 'brands' ? brands : a.extra === 'filter' ? filter : ''}
 ${more.length > 1 ? `<section class="wrap shots${a.wide ? ' land' : ''}" tabindex="0" aria-label="More screens">${more.map((s) => img('../', s, a.name + ' screen', 'loading="lazy" data-rise')).join('')}</section>` : ''}
 <section class="wrap block end${a.result ? '' : ' one'}">

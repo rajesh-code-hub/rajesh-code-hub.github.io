@@ -123,12 +123,11 @@
   let at = 0, auto = !still.matches, timer, fill;
 
   function place() {
-    const small = innerWidth <= 600 ? 0.86 : 1;
     phones.forEach((el, i) => {
       let d = (i - at + n) % n;
       if (d > n / 2) d -= n;
       const k = Math.abs(d), side = Math.sign(d);
-      el.style.transform = `translateX(${side * [0, 278, 540, 640][k] * small}px) translateZ(${[0, -130, -320, -520][k]}px) rotateY(${side * [0, -26, -38, -45][k]}deg)`;
+      el.style.transform = `translateX(calc(${side * [0, 278, 540, 640][k]} * var(--u))) translateZ(calc(${[0, -130, -320, -520][k]} * var(--u))) rotateY(${side * [0, -26, -38, -45][k]}deg)`;
       el.style.opacity = k > 2 ? 0 : 1;
       el.style.pointerEvents = k > 2 ? 'none' : 'auto';
       el.style.zIndex = 3 - k;
@@ -160,7 +159,6 @@
 
   $$('.step').forEach((b) => b.addEventListener('click', () => pick(at + +b.dataset.step)));
   document.addEventListener('visibilitychange', play);
-  addEventListener('resize', place);
 
   let from = null, swiped = false;
   stage.addEventListener('pointerdown', (e) => { from = e.clientX; swiped = false; });

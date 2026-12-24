@@ -65,6 +65,7 @@ const slideData = d.slides.map(([id, shot, text]) => {
 
 const home = `
 <a class="skip" href="#work">Skip to my work</a>
+<div class="first">
 <div class="hero">
 <header class="wrap top">
 <a class="name" href="index.html">Rajesh Gondaliya</a>
@@ -98,6 +99,7 @@ ${each(slideData, (s, i) => `<a class="slide" href="${s.href}" data-i="${i}" ari
 <div class="now-go"><a class="btn tan" href="${slideData[0].href}">Full story</a><button class="step" data-step="-1" aria-label="Previous app">${LEFT}</button><button class="step" data-step="1" aria-label="Next app">${RIGHT}</button></div>
 </div>
 </section>
+</div>
 
 <main>
 <section class="wrap figures" aria-label="Key figures">

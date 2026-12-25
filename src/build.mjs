@@ -57,12 +57,14 @@ const contact = `<a class="btn ink" href="${d.links.linkedin}">Message me on Lin
 
 const groups = [
   ['Personal projects', 'Built in my own time, with public code', (a) => a.by === 'Personal project'],
-  ['Zorior Technologies', 'Aug 2022 to present', (a) => a.by === 'Zorior Technologies']
+  ['Recent work', `A few of the ${d.figures[1][0]} apps I have built`, (a) => a.by === 'Zorior Technologies']
 ];
 
+// The company or project type ("by") only sorts the list. The pages don't show it.
+const factsOf = (a) => [...(a.facts || [['Platform', a.platform]]), ...(a.facts && a.facts.length > 4 ? [] : [['Framework', a.tech[0]]])];
 const slideData = d.slides.map(([id, shot, text]) => {
   const a = byId[id];
-  return { name: a.name, by: a.by, text, tech: a.tech.slice(0, 4).join(', '), href: `apps/${id}.html`, shot };
+  return { name: a.name, platform: factsOf(a).find(([k]) => k === 'Platform')[1], text, tech: a.tech.slice(0, 4).join(', '), href: `apps/${id}.html`, shot };
 });
 
 const home = `
@@ -96,7 +98,7 @@ ${each(slideData, (s, i) => `<a class="slide" href="${s.href}" data-i="${i}" ari
 <section class="now" aria-label="Selected app">
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="wrap">
-<div class="now-name"><h2>${esc(slideData[0].name)}</h2><p>${esc(slideData[0].by)}</p></div>
+<div class="now-name"><h2>${esc(slideData[0].name)}</h2><p>${esc(slideData[0].platform)}</p></div>
 <div class="now-text"><p>${esc(slideData[0].text)}</p><small>${esc(slideData[0].tech)}</small></div>
 <div class="now-go"><a class="btn tan" href="${slideData[0].href}">Full story</a><button class="step" data-step="-1" aria-label="Previous app">${LEFT}</button><button class="step" data-step="1" aria-label="Next app">${RIGHT}</button></div>
 </div>
@@ -210,7 +212,7 @@ rmSync(join(out, 'apps'), { recursive: true, force: true });
 mkdirSync(join(out, 'apps'), { recursive: true });
 d.apps.forEach((a, i) => {
   const next = d.apps[(i + 1) % d.apps.length];
-  const facts = a.facts || [...(a.by ? [['Company', a.by]] : []), ['Platform', a.platform]];
+  const facts = factsOf(a);
   const more = a.wide ? a.shots.slice(1) : a.shots.slice(3);
   const body = `
 <div class="hero sub">

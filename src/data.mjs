@@ -17,7 +17,7 @@ export const apps = [
     id: 'bagel-market', name: 'Bagel Market', by: Z, icon: 'Bagel_Market.png',
     short: 'Restaurant ordering, five live brands',
     lead: 'Customers browse the menu, place orders and pay in the app. It grew from one restaurant into five live brands, all from one codebase.',
-    facts: [['My role', 'Owner, architecture to release'], ['Company', Z], ['Orders', '500+ a day'], ['Users', '1,000+ active'], ['Live brands', '5, from one codebase'], ['Brands set up', '8']],
+    facts: [['My role', 'Owner, architecture to release'], ['Platform', 'iOS and Android'], ['Orders', '500+ a day'], ['Users', '1,000+ active'], ['Live brands', '5, from one codebase'], ['Brands set up', '8']],
     links: [['View on the App Store', 'https://apps.apple.com/us/app/id6743494651']],
     shots: ['bm1', 'bm2', 'bm3'],
     rows: [
@@ -40,7 +40,7 @@ export const apps = [
     id: 'fitplan-ai', name: 'FitPlan AI', by: P, icon: 'fitplan.png',
     short: 'Workout plans from the AI on the iPhone',
     lead: 'Describe the workout you want and the AI built into the iPhone writes the plan. Then tap once and the timer runs every set and rest.',
-    facts: [['Type', P], ['Platform', 'iOS'], ['AI', 'Runs on the device'], ['Dependencies', 'None']],
+    facts: [['Platform', 'iOS'], ['AI', 'Runs on the device'], ['Dependencies', 'None']],
     links: gh('fitplan-ai'),
     shots: ['fit-session', 'fit-dashboard', 'fit-plan', 'fit-workouts', 'fit-logs'],
     rows: [
@@ -56,7 +56,7 @@ export const apps = [
     id: 'personalised-librarian', name: 'Personalised Librarian', by: P, icon: 'PersonalizedLibrarian.png',
     short: 'Scan a book and listen to it',
     lead: 'Scan physical books or import PDFs, turn the pages into text, and listen to them with a voice that runs on the phone.',
-    facts: [['Type', P], ['Platform', 'iOS'], ['Voices', '53, on the device'], ['Languages', 'Read in 8']],
+    facts: [['Platform', 'iOS'], ['Voices', '53, on the device'], ['Languages', 'Read in 8']],
     links: gh('personalised-librarian'),
     shots: ['pl-player', 'pl-library', 'pl-book', 'pl-books', 'pl-add-book'],
     rows: [
@@ -77,7 +77,7 @@ export const apps = [
     id: 'hand-mouse', name: 'Hand Mouse', by: P, icon: 'handmouse.png',
     short: 'Control a Mac with your hand',
     lead: 'The webcam becomes a mouse. Point with your index finger to move, and touch your thumb to click or drag.',
-    facts: [['Type', P], ['Platform', 'macOS'], ['Tracking', '21 hand joints'], ['Pointer', '120 updates a second']],
+    facts: [['Platform', 'macOS'], ['Tracking', '21 hand joints'], ['Pointer', '120 updates a second']],
     links: gh('hand-mouse-macos'),
     shots: [], video: 'hand-mouse',
     rows: [
@@ -93,7 +93,7 @@ export const apps = [
     id: 'tangram', name: 'Tangram', by: P, icon: 'tangram.png',
     short: 'Seven pieces, 132 puzzles',
     lead: 'A landscape puzzle game for iPhone and iPad. Drag the seven classic pieces onto a silhouette and fill it completely.',
-    facts: [['Type', P], ['Platform', 'iPhone and iPad'], ['Puzzles', '132'], ['Dependencies', 'None']],
+    facts: [['Platform', 'iPhone and iPad'], ['Puzzles', '132'], ['Dependencies', 'None']],
     links: gh('tangram-swiftui'),
     shots: ['tg-game', 'tg-solved', 'tg-levels', 'tg-home'], wide: true,
     rows: [

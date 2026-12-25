@@ -82,7 +82,7 @@
     place();
     const s = data.slides[at];
     $('.now-name h2').textContent = s.name;
-    $('.now-name p').textContent = s.by;
+    $('.now-name p').textContent = s.platform;
     $('.now-text p').textContent = s.text;
     $('.now-text small').textContent = s.tech;
     $('.now-go .btn').href = s.href;

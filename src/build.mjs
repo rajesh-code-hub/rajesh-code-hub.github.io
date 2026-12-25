@@ -57,9 +57,7 @@ const contact = `<a class="btn ink" href="${d.links.linkedin}">Message me on Lin
 
 const groups = [
   ['Personal projects', 'Built in my own time, with public code', (a) => a.by === 'Personal project'],
-  ['Zorior Technologies', 'Aug 2022 to present', (a) => a.by === 'Zorior Technologies'],
-  ['Unusedbrain Studio', 'Jun 2020 to Jul 2022', (a) => a.by === 'Unusedbrain Studio'],
-  ['Flutter apps', 'For iOS and Android', (a) => !a.by]
+  ['Zorior Technologies', 'Aug 2022 to present', (a) => a.by === 'Zorior Technologies']
 ];
 
 const slideData = d.slides.map(([id, shot, text]) => {
@@ -125,7 +123,7 @@ ${each(d.stories, ([id, title, text, a, b, tone, stats], i) => `<article class="
 </section>
 
 <section class="wrap block" id="apps">
-<h2 class="h" data-rise>All ${d.apps.length} apps</h2>
+<h2 class="h" data-rise>Selected apps</h2>
 ${each(groups, ([name, when, test]) => `<div class="group">
 <div class="group-name"><h3>${esc(name)}</h3><p>${esc(when)}</p></div>
 <ul class="apps">
@@ -181,7 +179,7 @@ const siteData = {
 
 writeFileSync(join(out, 'index.html'), page({
   root: '', path: '', title: 'Rajesh Gondaliya, Senior iOS Developer',
-  description: 'Senior iOS developer in Ahmedabad with more than 6 years of Swift, SwiftUI and UIKit. See 21 apps and the problems solved in them.',
+  description: 'Senior iOS developer in Ahmedabad with more than 6 years of Swift, SwiftUI and UIKit. See selected apps and the problems solved in them.',
   body: home,
   script: `<script type="application/json" id="data">${JSON.stringify(siteData).replace(/</g, '\\u003c')}</script>\n`
 }));

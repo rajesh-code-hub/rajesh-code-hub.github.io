@@ -138,26 +138,6 @@
     words[word].classList.add('on');
   }, 2600);
 
-  // ---------- Screenshot that follows the pointer over the app list ----------
-  const peek = $('.peek');
-  if (matchMedia('(hover: hover) and (min-width: 900px)').matches) {
-    const pic = $('img', peek);
-    $$('[data-peek]').forEach((a) => {
-      a.addEventListener('pointerenter', () => {
-        pic.src = a.dataset.peek;
-        peek.classList.toggle('land', 'wide' in a.dataset);
-        peek.classList.add('on');
-      });
-      a.addEventListener('pointerleave', () => peek.classList.remove('on'));
-      a.addEventListener('pointermove', (e) => {
-        const w = peek.offsetWidth, h = peek.offsetHeight;
-        const x = e.clientX + 36 + w > innerWidth ? e.clientX - w - 36 : e.clientX + 36;
-        const y = Math.max(16, Math.min(e.clientY - h / 2, innerHeight - h - 16));
-        peek.style.transform = `translate(${x}px, ${y}px)`;
-      });
-    });
-  }
-
   // ---------- Ask about my work ----------
   const log = $('.log'), form = $('.chat form'), input = $('#question');
   let typing;

@@ -129,7 +129,7 @@ ${each(d.stories, ([id, title, text, a, b, tone, stats], i) => `<article class="
 ${each(groups, ([name, when, test]) => `<div class="group">
 <div class="group-name"><h3>${esc(name)}</h3><p>${esc(when)}</p></div>
 <ul class="apps">
-${each(d.apps.filter(test), (a) => `<li><a href="apps/${a.id}.html"${a.shots.length ? ` data-peek="assets/shots/${a.shots[0]}.webp"${a.wide ? ' data-wide' : ''}` : ''}><img src="assets/icons/${a.icon}" alt="" width="60" height="60" loading="lazy"><span><strong>${esc(a.name)}</strong><span>${esc(a.short)}</span></span></a></li>`)}
+${each(d.apps.filter(test), (a) => `<li><a href="apps/${a.id}.html"><img src="assets/icons/${a.icon}" alt="" width="60" height="60" loading="lazy"><span><strong>${esc(a.name)}</strong><span>${esc(a.short)}</span></span></a></li>`)}
 </ul>
 </div>`)}
 </section>
@@ -169,7 +169,6 @@ ${each(d.certs, ([file, title, by, url], i) => `<article><div class="certbox" da
 <footer class="foot">
 <div class="wrap"><h2 data-rise>Let's talk about your app.</h2><div class="btns">${contact}<a class="btn line" href="${d.links.github}">GitHub</a></div></div>
 </footer>
-<div class="peek" aria-hidden="true"><img alt=""></div>
 `;
 
 const siteData = {
